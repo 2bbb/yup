@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [2.0.0] - Unreleased
 
+- Apple plugins: the Objective-C classes declared by the YUP modules (`AudioPluginEditorViewAU`, `AudioPluginProcessorAUViewFactory`, `YUPDraggingSource`, `ToastNotificationCenterDelegate`, ...) get a per-plugin name like the SDL classes of [#112](https://github.com/kunitoki/yup/pull/112), so two YUP AUv2 plugins loaded in the same host no longer share the Cocoa view factory and both editors open. The AUv2 `CocoaUI` property reports the renamed factory class. CMake: the plugin force-include options are passed as `SHELL:-include "<header>"` so option de-duplication cannot drop a second `-include`.
+
 ### Breaking changes
 
 - macOS: OpenGL rendering backend removed in favor of Metal only
